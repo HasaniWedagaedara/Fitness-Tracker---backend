@@ -7,6 +7,10 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY});
 export const analyzeImage = async (filePath: string) => {
   try {
 
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`File not found: ${filePath}`);
+    }
+
     const base64ImageFile = fs.readFileSync(filePath, {
       encoding: "base64",
     });
